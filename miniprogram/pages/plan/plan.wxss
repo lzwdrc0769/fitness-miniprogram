@@ -1,0 +1,18 @@
+.head { padding: 12rpx 4rpx 8rpx; }
+.sub { margin-top: 12rpx; font-size: 24rpx; }
+.item { margin-top: 24rpx; padding: 24rpx; }
+.row-top { display: flex; align-items: center; }
+.thumb { width: 108rpx; height: 108rpx; border-radius: 18rpx; background: #161d27; flex: none; }
+.info { margin-left: 20rpx; flex: 1; min-width: 0; }
+.name { font-size: 29rpx; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tags { margin-top: 10rpx; }
+.tag { display: inline-block; padding: 6rpx 14rpx; margin-right: 10rpx; border-radius: 8rpx; background: #1a222d; color: #8c9aac; font-size: 21rpx; }
+.remove { width: 56rpx; text-align: center; font-size: 40rpx; color: #6f7d8d; }
+.steppers { display: flex; margin-top: 24rpx; padding-top: 20rpx; border-top: 1rpx solid #1f2835; }
+.stepper { flex: 1; display: flex; align-items: center; justify-content: center; }
+.s-label { font-size: 22rpx; color: #7e8c9d; margin-right: 8rpx; }
+.s-btn { width: 48rpx; height: 48rpx; line-height: 44rpx; text-align: center; border-radius: 12rpx; background: #1a222d; color: #b9c6d2; font-size: 30rpx; }
+.s-value { min-width: 68rpx; text-align: center; font-size: 26rpx; font-weight: 600; color: #c8ff3d; }
+.detail-link { margin-top: 18rpx; font-size: 22rpx; color: #7f8d9e; }
+.start { margin-top: 40rpx; }
+.empty-btn { margin-top: 40rpx; width: 100%; }

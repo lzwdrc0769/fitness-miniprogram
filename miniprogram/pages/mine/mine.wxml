@@ -1,0 +1,44 @@
+<view class="page">
+  <view class="head">
+    <view class="title">训练档案</view>
+    <view class="sub muted">坚持记录，进步看得见</view>
+  </view>
+
+  <view class="stats card">
+    <view class="stat"><view class="num">{{stats.sessions}}</view><view class="lbl">训练次数</view></view>
+    <view class="stat"><view class="num">{{stats.minutes}}</view><view class="lbl">总分钟</view></view>
+    <view class="stat"><view class="num">{{stats.sets}}</view><view class="lbl">完成组数</view></view>
+  </view>
+
+  <view class="section-title">最近 7 天</view>
+  <view class="week card">
+    <view class="day" wx:for="{{stats.days}}" wx:key="label">
+      <view class="bar-wrap">
+        <view class="bar" style="height:{{item.count ? (item.count / stats.maxDay * 100) : 4}}%"></view>
+      </view>
+      <view class="day-label">{{item.label}}</view>
+      <view class="day-count">{{item.count}}</view>
+    </view>
+  </view>
+
+  <view class="section-title">收藏动作<text class="more" bindtap="goFav">{{favCount}} 个 ›</text></view>
+
+  <view class="section-title">训练记录</view>
+  <view wx:if="{{records.length}}">
+    <view class="record card" wx:for="{{records}}" wx:key="date">
+      <view class="rec-left">
+        <view class="rec-date">{{item.dateText}}</view>
+        <view class="rec-detail muted">{{item.exercises}} 个动作 · {{item.sets}} 组 · {{item.volume}} 次</view>
+      </view>
+      <view class="rec-time">{{item.minutes}}′</view>
+    </view>
+  </view>
+  <view class="empty" wx:else>
+    <view class="empty-icon">📈</view>
+    <view class="empty-title">还没有训练记录</view>
+    <view class="empty-desc">完成一次训练后，这里会显示你的数据</view>
+  </view>
+
+  <view class="btn ghost clear" bindtap="onClear">清空本地数据</view>
+  <view class="attribution">动作数据 © exercises-dataset · 演示素材 © Gym visual</view>
+</view>

@@ -1,0 +1,49 @@
+<view class="page train">
+  <view class="progress">
+    <view class="progress-top">
+      <text>训练进度</text>
+      <text class="accent">{{current + 1}} / {{plan.length}}</text>
+    </view>
+    <view class="bar"><view class="fill" style="width:{{percent}}%"></view></view>
+  </view>
+
+  <view class="current card" wx:if="{{ex}}">
+    <image class="thumb" src="/assets/thumb/{{ex.id}}.webp" mode="aspectFill"></image>
+    <view class="name">{{ex.n}}</view>
+    <view class="tags">
+      <text class="tag">{{ex.catLabel}}</text>
+      <text class="tag">{{ex.eqLabel}}</text>
+    </view>
+    <view class="target">目标 {{item.sets}} 组 × {{item.reps}} 次 · 组间休息 {{item.rest}} 秒</view>
+    <view class="detail-link" bindtap="goDetail">查看动作演示 ›</view>
+  </view>
+
+  <view class="rest card" wx:if="{{resting}}">
+    <view class="rest-label">组间休息</view>
+    <view class="rest-time">{{restLeft}}<text>s</text></view>
+    <view class="btn ghost" bindtap="skipRest">跳过休息</view>
+  </view>
+
+  <view wx:else>
+    <view class="set-info">
+      <view class="set-label">当前组</view>
+      <view class="set-num">{{doneSets < item.sets ? doneSets + 1 : item.sets}}<text> / {{item.sets}}</text></view>
+    </view>
+    <view class="btn primary big" bindtap="completeSet" wx:if="{{doneSets < item.sets}}">完成这一组</view>
+    <view class="btn primary big" bindtap="next" wx:else>下一动作</view>
+  </view>
+
+  <view class="footer">
+    <view class="elapsed">已训练 {{elapsedText}}</view>
+    <view class="end" bindtap="askFinish">结束训练</view>
+  </view>
+
+  <view class="mask" wx:if="{{finished}}">
+    <view class="result card">
+      <view class="result-icon">✓</view>
+      <view class="result-title">训练完成</view>
+      <view class="result-desc">{{summary.exercises}} 个动作 · {{summary.sets}} 组 · {{summary.minutes}} 分钟</view>
+      <view class="btn primary" bindtap="goMine">查看记录</view>
+    </view>
+  </view>
+</view>

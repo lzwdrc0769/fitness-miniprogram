@@ -1,0 +1,21 @@
+.head { padding: 12rpx 4rpx 8rpx; }
+.sub { margin-top: 12rpx; font-size: 24rpx; }
+.stats { display: flex; margin-top: 28rpx; padding: 30rpx 0; }
+.stat { flex: 1; text-align: center; border-right: 1rpx solid #222c39; }
+.stat:last-child { border-right: none; }
+.num { font-size: 46rpx; font-weight: 800; color: #c8ff3d; line-height: 1.1; }
+.lbl { margin-top: 10rpx; font-size: 22rpx; color: #8492a3; }
+
+.week { display: flex; align-items: flex-end; height: 260rpx; padding: 24rpx 16rpx; }
+.day { flex: 1; text-align: center; }
+.bar-wrap { height: 150rpx; display: flex; align-items: flex-end; justify-content: center; }
+.bar { width: 26rpx; border-radius: 8rpx 8rpx 4rpx 4rpx; background: linear-gradient(to top, #6f9b1f, #c8ff3d); min-height: 6rpx; }
+.day-label { margin-top: 14rpx; font-size: 22rpx; color: #8492a3; }
+.day-count { margin-top: 4rpx; font-size: 20rpx; color: #c8ff3d; }
+
+.record { display: flex; align-items: center; justify-content: space-between; margin-top: 18rpx; padding: 24rpx; }
+.rec-date { font-size: 28rpx; font-weight: 600; }
+.rec-detail { margin-top: 8rpx; font-size: 22rpx; }
+.rec-time { font-size: 34rpx; font-weight: 700; color: #c8ff3d; }
+.clear { margin-top: 56rpx; }
+.attribution { margin-top: 40rpx; text-align: center; font-size: 21rpx; color: #566374; line-height: 1.6; }

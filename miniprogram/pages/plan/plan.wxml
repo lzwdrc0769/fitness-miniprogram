@@ -1,0 +1,53 @@
+<view class="page">
+  <view class="head">
+    <view class="title">今日计划</view>
+    <view class="sub muted">{{plan.length}} 个动作 · {{totalSets}} 组 · 数据保存在本机</view>
+  </view>
+
+  <view wx:if="{{plan.length}}">
+    <view class="item card" wx:for="{{plan}}" wx:key="id">
+      <view class="row-top">
+        <image class="thumb" src="/assets/thumb/{{item.id}}.webp" mode="aspectFill" lazy-load></image>
+        <view class="info">
+          <view class="name">{{item.n}}</view>
+          <view class="tags">
+            <text class="tag">{{item.catLabel}}</text>
+            <text class="tag">{{item.eqLabel}}</text>
+          </view>
+        </view>
+        <view class="remove" data-id="{{item.id}}" bindtap="onRemove">×</view>
+      </view>
+      <view class="steppers">
+        <view class="stepper">
+          <text class="s-label">组数</text>
+          <view class="s-btn" data-id="{{item.id}}" data-field="sets" data-delta="-1" catchtap="onStep">−</view>
+          <text class="s-value">{{item.sets}}</text>
+          <view class="s-btn" data-id="{{item.id}}" data-field="sets" data-delta="1" catchtap="onStep">+</view>
+        </view>
+        <view class="stepper">
+          <text class="s-label">次数</text>
+          <view class="s-btn" data-id="{{item.id}}" data-field="reps" data-delta="-1" catchtap="onStep">−</view>
+          <text class="s-value">{{item.reps}}</text>
+          <view class="s-btn" data-id="{{item.id}}" data-field="reps" data-delta="1" catchtap="onStep">+</view>
+        </view>
+        <view class="stepper">
+          <text class="s-label">休息</text>
+          <view class="s-btn" data-id="{{item.id}}" data-field="rest" data-delta="-15" catchtap="onStep">−</view>
+          <text class="s-value">{{item.rest}}s</text>
+          <view class="s-btn" data-id="{{item.id}}" data-field="rest" data-delta="15" catchtap="onStep">+</view>
+        </view>
+      </view>
+      <view class="detail-link" data-id="{{item.id}}" bindtap="goDetail">查看动作演示 ›</view>
+    </view>
+
+    <view class="btn primary start" bindtap="onStart">开始训练</view>
+    <view class="btn ghost" bindtap="onClear">清空计划</view>
+  </view>
+
+  <view class="empty" wx:else>
+    <view class="empty-icon">📋</view>
+    <view class="empty-title">计划还是空的</view>
+    <view class="empty-desc">去动作库挑几个动作，或者一键随机生成</view>
+    <view class="btn primary empty-btn" bindtap="onRandom">随机生成计划</view>
+  </view>
+</view>

@@ -1,0 +1,26 @@
+.page { min-height: 100vh; background: #0b0e13; }
+.hero { position: relative; width: 100%; height: 520rpx; background: #121822; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.gif { width: 100%; height: 100%; }
+.hero-shade { position: absolute; left: 0; right: 0; bottom: 0; height: 160rpx; background: linear-gradient(to top, #0b0e13, transparent); }
+.hero-badge { position: absolute; top: 28rpx; left: 28rpx; padding: 10rpx 22rpx; border-radius: 999rpx; background: rgba(200,255,61,.14); color: #c8ff3d; font-size: 22rpx; font-weight: 600; }
+.body { padding: 16rpx 32rpx 60rpx; }
+.name { font-size: 44rpx; font-weight: 700; line-height: 1.25; color: #f4f7f9; }
+.tags { display: flex; flex-wrap: wrap; margin-top: 20rpx; }
+.tag { padding: 10rpx 20rpx; margin: 0 14rpx 14rpx 0; border-radius: 12rpx; background: #171e28; color: #9fb0c0; font-size: 24rpx; }
+.section { margin: 36rpx 0 20rpx; font-size: 30rpx; font-weight: 700; color: #f4f7f9; }
+.steps { background: #121822; border: 1rpx solid #202936; border-radius: 24rpx; padding: 12rpx 24rpx; }
+.step { display: flex; align-items: flex-start; padding: 22rpx 0; border-bottom: 1rpx solid #1c2532; }
+.step:last-child { border-bottom: none; }
+.step-no { flex: none; width: 44rpx; height: 44rpx; margin-right: 20rpx; border-radius: 12rpx; background: rgba(200,255,61,.12); color: #c8ff3d; font-size: 24rpx; font-weight: 700; text-align: center; line-height: 44rpx; }
+.step-text { flex: 1; font-size: 28rpx; line-height: 1.65; color: #d6dee6; }
+.muscles { margin-top: 28rpx; background: #121822; border-radius: 24rpx; padding: 8rpx 24rpx; }
+.muscle-row { display: flex; justify-content: space-between; align-items: center; padding: 22rpx 0; border-bottom: 1rpx solid #1c2532; }
+.muscle-row:last-child { border-bottom: none; }
+.muscle-key { font-size: 26rpx; color: #7f8d9e; }
+.muscle-val { font-size: 26rpx; color: #e6edf3; max-width: 70%; text-align: right; }
+.actions { display: flex; margin-top: 40rpx; }
+.actions .btn:first-child { margin-right: 20rpx; }
+.btn { flex: 1; height: 92rpx; line-height: 92rpx; text-align: center; border-radius: 20rpx; font-size: 30rpx; font-weight: 600; }
+.primary { background: #c8ff3d; color: #101510; }
+.ghost { background: #171e28; color: #c3ced9; border: 1rpx solid #263241; }
+.attribution { margin-top: 40rpx; font-size: 22rpx; color: #566374; text-align: center; }

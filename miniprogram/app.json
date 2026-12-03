@@ -1,0 +1,122 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/library/library",
+    "pages/plan/plan",
+    "pages/mine/mine",
+    "pages/train/train"
+  ],
+  "subpackages": [
+    {
+      "root": "pkg01",
+      "name": "p01",
+      "pages": [
+        "pages/detail/detail"
+      ]
+    },
+    {
+      "root": "pkg02",
+      "name": "p02",
+      "pages": [
+        "pages/detail/detail"
+      ]
+    },
+    {
+      "root": "pkg03",
+      "name": "p03",
+      "pages": [
+        "pages/detail/detail"
+      ]
+    },
+    {
+      "root": "pkg04",
+      "name": "p04",
+      "pages": [
+        "pages/detail/detail"
+      ]
+    },
+    {
+      "root": "pkg05",
+      "name": "p05",
+      "pages": [
+        "pages/detail/detail"
+      ]
+    },
+    {
+      "root": "pkg06",
+      "name": "p06",
+      "pages": [
+        "pages/detail/detail"
+      ]
+    },
+    {
+      "root": "pkg07",
+      "name": "p07",
+      "pages": [
+        "pages/detail/detail"
+      ]
+    },
+    {
+      "root": "pkg08",
+      "name": "p08",
+      "pages": [
+        "pages/detail/detail"
+      ]
+    },
+    {
+      "root": "pkg09",
+      "name": "p09",
+      "pages": [
+        "pages/detail/detail"
+      ]
+    },
+    {
+      "root": "pkg10",
+      "name": "p10",
+      "pages": [
+        "pages/detail/detail"
+      ]
+    },
+    {
+      "root": "pkg11",
+      "name": "p11",
+      "pages": [
+        "pages/detail/detail"
+      ]
+    }
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#0B0E13",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "练起来",
+    "backgroundColor": "#0B0E13",
+    "backgroundTextStyle": "light",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#7E8B9B",
+    "selectedColor": "#C8FF3D",
+    "backgroundColor": "#0E131A",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/library/library",
+        "text": "动作库"
+      },
+      {
+        "pagePath": "pages/plan/plan",
+        "text": "计划"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

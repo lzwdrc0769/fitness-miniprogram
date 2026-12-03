@@ -1,0 +1,52 @@
+<view class="page">
+  <view class="hero">
+    <view class="eyebrow">{{dateText}}</view>
+    <view class="title">今天，练点什么？</view>
+    <view class="subtitle">1324 个动作，打开就能练</view>
+    <view class="hero-ring"></view>
+  </view>
+
+  <view class="stats card">
+    <view class="stat">
+      <view class="num">{{stats.sessions}}</view>
+      <view class="lbl">累计训练</view>
+    </view>
+    <view class="stat">
+      <view class="num">{{stats.minutes}}</view>
+      <view class="lbl">总分钟</view>
+    </view>
+    <view class="stat">
+      <view class="num">{{stats.sets}}</view>
+      <view class="lbl">完成组数</view>
+    </view>
+  </view>
+
+  <view class="section-title">快速开始<text class="more">一键生成计划</text></view>
+  <view class="quick-grid">
+    <view class="quick" wx:for="{{quick}}" wx:key="key" data-type="{{item.key}}" bindtap="onQuick">
+      <view class="quick-icon">{{item.icon}}</view>
+      <view class="quick-name">{{item.name}}</view>
+      <view class="quick-desc">{{item.desc}}</view>
+    </view>
+  </view>
+
+  <view class="section-title">按部位选</view>
+  <view class="cat-grid">
+    <view class="cat" wx:for="{{categories}}" wx:key="key" data-key="{{item.key}}" bindtap="goCategory">
+      <view class="cat-dot" style="background:{{item.color}}"></view>
+      <view class="cat-name">{{item.label}}</view>
+      <view class="cat-count">{{item.count}} 个</view>
+    </view>
+  </view>
+
+  <view class="section-title">今日推荐<text class="more" bindtap="goLibrary">查看全部 ›</text></view>
+  <scroll-view scroll-x class="rec-scroll" enhanced show-scrollbar="{{false}}">
+    <view class="rec" wx:for="{{recommend}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+      <image class="rec-img" src="/assets/thumb/{{item.id}}.webp" mode="aspectFill" lazy-load></image>
+      <view class="rec-name">{{item.n}}</view>
+      <view class="rec-meta">{{item.catLabel}} · {{item.eqLabel}}</view>
+    </view>
+  </scroll-view>
+
+  <view class="tip">所有动作动效与数据均已本地化，无需联网</view>
+</view>

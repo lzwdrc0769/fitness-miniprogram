@@ -1,0 +1,16 @@
+# 素材源（内嵌 .git 与超 100MB 大文件，禁止上传）
+assets-source/
+_source/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log

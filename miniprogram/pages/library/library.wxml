@@ -1,0 +1,42 @@
+<view class="page library">
+  <view class="search">
+    <view class="search-icon">⌕</view>
+    <input value="{{keyword}}" bindinput="onInput" placeholder="搜索动作、肌肉或器械" placeholder-class="ph" confirm-type="search" />
+    <view class="search-clear" wx:if="{{keyword}}" bindtap="clearKeyword">×</view>
+  </view>
+
+  <scroll-view scroll-x class="filters" enhanced show-scrollbar="{{false}}">
+    <view class="filter {{cat === '' ? 'on' : ''}}" data-cat="" bindtap="setCat">全部</view>
+    <view class="filter {{cat === item.key ? 'on' : ''}}" wx:for="{{cats}}" wx:key="key" data-cat="{{item.key}}" bindtap="setCat">{{item.label}}</view>
+  </scroll-view>
+
+  <scroll-view scroll-x class="filters second" enhanced show-scrollbar="{{false}}">
+    <view class="filter {{equipment === item.key ? 'on' : ''}}" wx:for="{{equips}}" wx:key="key" data-equip="{{item.key}}" bindtap="setEquip">{{item.label}}</view>
+    <view class="filter {{favOnly ? 'on' : ''}}" bindtap="toggleFavOnly">☆ 收藏</view>
+  </scroll-view>
+
+  <view class="result">共 {{total}} 个动作<text wx:if="{{list.length < total}}"> · 上滑加载更多</text></view>
+
+  <view class="list">
+    <view class="item" wx:for="{{list}}" wx:key="id">
+      <view class="item-main" data-id="{{item.id}}" bindtap="goDetail">
+        <image class="thumb" src="/assets/thumb/{{item.id}}.webp" mode="aspectFill" lazy-load></image>
+        <view class="info">
+          <view class="name">{{item.n}}</view>
+          <view class="tags">
+            <text class="tag">{{item.catLabel}}</text>
+            <text class="tag">{{item.eqLabel}}</text>
+            <text class="tag accent">{{item.targetLabel}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="add" catchtap="onAdd" data-id="{{item.id}}">+</view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{total === 0}}">
+    <view class="empty-icon">⌕</view>
+    <view class="empty-title">没有找到相关动作</view>
+    <view class="empty-desc">换个关键词或筛选条件试试</view>
+  </view>
+</view>

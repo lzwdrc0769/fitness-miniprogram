@@ -1,0 +1,29 @@
+<view class="page">
+  <view class="hero">
+    <image class="gif" src="/pkg02/media/gif/{{ex.id}}.gif" mode="aspectFit" wx:if="{{ex}}" />
+    <view class="hero-shade"></view>
+    <view class="hero-badge">动作演示</view>
+  </view>
+  <view class="body" wx:if="{{ex}}">
+    <view class="name">{{ex.nzh || ex.n}}</view>
+    <view class="tags">
+      <text class="tag" wx:for="{{tags}}" wx:key="*this">{{item}}</text>
+    </view>
+    <view class="section">动作步骤</view>
+    <view class="steps">
+      <view class="step" wx:for="{{ex.z}}" wx:for-item="step" wx:key="*this">
+        <view class="step-no">{{index + 1}}</view>
+        <view class="step-text">{{step}}</view>
+      </view>
+    </view>
+    <view class="muscles">
+      <view class="muscle-row"><text class="muscle-key">目标肌群</text><text class="muscle-val">{{targetLabel}}</text></view>
+      <view class="muscle-row"><text class="muscle-key">协同肌群</text><text class="muscle-val">{{secondLabel}}</text></view>
+    </view>
+    <view class="actions">
+      <view class="btn primary" bindtap="addToPlan">加入今日计划</view>
+      <view class="btn ghost" bindtap="toggleFav">{{fav ? '已收藏' : '收藏动作'}}</view>
+    </view>
+    <view class="attribution">演示素材 © Gym visual — https://gymvisual.com/</view>
+  </view>
+</view>
